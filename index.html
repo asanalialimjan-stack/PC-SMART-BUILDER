@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Builder Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🖥️ PC Builder Simulator</h1>
+        <p>Build your dream PC and check gaming performance</p>
+    </header>
+
+    <div class="container">
+        <!-- Left Section: PC Case Visualization -->
+        <section class="pc-case-section">
+            <h2>Your PC Build</h2>
+            <div class="pc-case">
+                  </div>
+                <!-- CPU Slot -->
+                <div class="component-slot cpu-slot">
+                    <div class="slot-label">CPU</div>
+                    <div class="slot-content" id="cpu-display">Select CPU</div>
+                    <div class="slot-price" id="cpu-price">$0</div>
+                </div>
+
+                <!-- GPU Slot -->
+                <div class="component-slot gpu-slot">
+                    <div class="slot-label">GPU</div>
+                    <div class="slot-content" id="gpu-display">Select GPU</div>
+                    <div class="slot-price" id="gpu-price">$0</div>
+                </div>
+
+                <!-- RAM Slot -->
+                <div class="component-slot ram-slot">
+                    <div class="slot-label">RAM</div>
+                    <div class="slot-content" id="ram-display">Select RAM</div>
+                    <div class="slot-price" id="ram-price">$0</div>
+                </div>
+
+                <!-- Motherboard Slot -->
+                <div class="component-slot motherboard-slot">
+                    <div class="slot-label">Motherboard</div>
+                    <div class="slot-content" id="motherboard-display">Select MB</div>
+                    <div class="slot-price" id="motherboard-price">$0</div>
+                </div>
+
+                <!-- Power Supply Slot -->
+                <div class="component-slot psu-slot">
+                    <div class="slot-label">Power Supply</div>
+                    <div class="slot-content" id="psu-display">Select PSU</div>
+                    <div class="slot-price" id="psu-price">$0</div>
+                </div>
+            </div>
+            
+                <!-- SSD Slot -->
+                <div class="component-slot ssd-slot">
+                <div class="slot-label">SSD</div>
+                <div class="slot-content" id="ssd-display">Select SSD</div>
+                <div class="slot-price" id="ssd-price">$0</div>
+            </div>
+
+
+            <!-- Build Stats -->
+            <div class="build-stats">
+                <div class="stat">
+                    <span class="stat-label">Total Price:</span>
+                    <span class="stat-value" id="total-price">$0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Performance Score:</span>
+                    <span class="stat-value" id="performance-score">0</span>
+                </div>
+                <div class="stat">
+                    <span>Total Power:</span>
+                    <span id="total-power">0W</span>
+                </div>
+            </div>
+        </section>
+                <div class="stat">
+                    <span class="stat-label">Value Score (Perf/$):</span>
+                    <span class="stat-value" id="value-score">0</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-label">Upgrade Score:</span>
+                    <span class="stat-value" id="upgrade-score">0</span>
+                </div>
+                <div class="mini-info" id="upgrade-text"></div> 
+                
+
+                <div class="stat">
+                <span class="stat-label">Build Purpose:</span>
+                <span class="stat-value" id="build-purpose">—</span>
+                </div>
+                <div class="stat">
+                <span id="purpose-hint"></span>
+                </div>
+                
+                <div class="result-box">
+                <h3>Smart Recommendations</h3>
+                <div id="smart-recommendations"></div>
+                </div>
+    
+
+             <div class="compare-section">
+                <h3>Compare Builds</h3>
+
+                <button id="save-build-a">Save as Build A</button>
+                <button id="save-build-b">Save as Build B</button>
+
+                <div id="compare-result">Save both Build A and Build B to compare.</div>
+                </div>
+                <div id="compare-result" class="compare-box"></div>
+
+
+                <section class="insights-panel">
+                    <!-- Value Score -->
+                    <!-- Upgrade Score -->
+                    <!-- Upgrade text -->
+                    <!-- Build purpose -->
+                    <!-- Smart Recommendations -->
+                    <!-- Compare Builds -->
+                </section>
+        <!-- Right Section: Component Selection -->
+        <section class="selection-section">
+            <h2>Component Selection</h2>
+
+
+            <input id="cpu-search" class="search-input" placeholder="Search CPU (e.g. 7800X3D, i7)..." />
+            <select id="cpu-sort" class="sort-select">
+            <option value="perfDesc">Sort: Performance ↓</option>
+            <option value="priceAsc">Sort: Price ↑</option>
+            <option value="valueDesc">Sort: Value (perf/$) ↓</option>
+            </select>
+            <!-- CPU Selection -->
+            <div class="component-group">
+                <label for="cpu-select">CPU</label>
+                <select id="cpu-select">
+                    <option value="">-- Select CPU --</option>
+                </select>
+            </div>
+            <div id="cpu-info" class="mini-info">
+                Select a CPU to see details.
+            </div>
+
+            <input id="gpu-search" class="search-input" placeholder="Search GPU (e.g. 4070, 5080)..." />
+            <select id="gpu-sort" class="sort-select">
+            <option value="perfDesc">Sort: Performance ↓</option>
+            <option value="priceAsc">Sort: Price ↑</option>
+            <option value="valueDesc">Sort: Value (perf/$) ↓</option>
+            </select>
+            <!-- GPU Selection -->
+            <div class="component-group">
+                <label for="gpu-select">GPU</label>
+                <select id="gpu-select">
+                    <option value="">-- Select GPU --</option>
+                </select>
+            </div>
+            <div id="gpu-info" class="mini-info">
+                Select a GPU to see details.
+            </div>
+
+             <!-- Resolution Selection -->
+            <div class="component-group">
+            <label for="resolution-select">Resolution</label>
+            <select id="resolution-select">
+                <option value="1080">1920×1080 (1080p)</option>
+                <option value="1440">2560×1440 (1440p)</option>
+                <option value="2160">3840×2160 (4K)</option>
+            </select>
+            </div>
+
+            <div id="resolution-info" class="mini-info">
+            Resolution affects FPS (higher resolution = lower FPS).
+            </div>
+
+
+            <input id="ram-search" class="search-input" placeholder="Search RAM (DDR4, DDR5, 32GB)..." />
+            <select id="ram-sort" class="sort-select">
+            <option value="perfDesc">Sort: Performance ↓</option>
+            <option value="priceAsc">Sort: Price ↑</option>
+            <option value="valueDesc">Sort: Value (perf/$) ↓</option>
+            </select>
+            <!-- RAM Selection -->
+            <div class="component-group">
+                <label for="ram-select">RAM</label>
+                <select id="ram-select">
+                    <option value="">-- Select RAM --</option>
+                </select>
+            </div>
+            <div id="compatibility-warning" class="mini-info"></div>
+            <div id="ram-warning" class="mini-info"></div>
+
+
+            <input id="motherboard-search" class="search-input" placeholder="Search Motherboard (AM5, LGA1700)..." />
+            <select id="motherboard-sort" class="sort-select">
+            <option value="perfDesc">Sort: Performance ↓</option>
+            <option value="priceAsc">Sort: Price ↑</option>
+            <option value="valueDesc">Sort: Value (perf/$) ↓</option>
+            </select>
+            <!-- Motherboard Selection -->
+            <div class="component-group">
+                <label for="motherboard-select">Motherboard</label>
+                <select id="motherboard-select">
+                    <option value="">-- Select Motherboard --</option>
+                </select>
+            </div>
+            <div id="motherboard-info" class="mini-info">
+                Select a Motherboard to see details.
+            </div>
+            <div id="compatibility-warning" class="mini-info"></div>
+            <div id="motherboard-info" class="mini-info">
+            Select a Motherboard to see details.
+            </div>
+
+
+
+
+            <input id="psu-search" class="search-input" placeholder="Search PSU (650W, Gold, Corsair)..." />
+            <select id="psu-sort" class="sort-select">
+            <option value="priceAsc">Sort: Price ↑</option>
+            <option value="wattAsc">Sort: Watt ↑</option>
+            <option value="valueDesc">Sort: Value (perf/$) ↓</option>
+            </select>
+            <!-- Power Supply Selection -->
+            <div class="component-group">
+                <label for="psu-select">Power Supply</label>
+                <select id="psu-select">
+                    <option value="">-- Select Power Supply --</option>
+                </select>
+            </div>
+            <div id="psu-warning" class="mini-info"></div>
+            <div id="psu-recommend" class="mini-info"></div>
+
+
+
+            <input id="ssd-search" class="search-input" placeholder="Search SSD (NVMe, 1TB, Samsung)..." />
+            <select id="ssd-sort" class="sort-select">
+            <option value="perfDesc">Sort: Performance ↓</option>
+            <option value="priceAsc">Sort: Price ↑</option>
+            <option value="valueDesc">Sort: Value (perf/$) ↓</option>
+            </select>
+            <!-- SSD Selection -->
+            <div class="component-group">
+                <label for="ssd-select">SSD</label>
+                <select id="ssd-select">
+                    <option value="">-- Select SSD --</option>
+                </select>
+            </div>
+            <div id="ssd-info" class="mini-info"></div>
+
+
+
+<section class="games-section">
+  <h2>Gaming Performance</h2>
+
+  <div class="stat">
+    <span class="stat-label">Value Score:</span>
+    <span class="stat-value" id="value-score">0</span>
+  </div>
+
+  <div class="stat">
+    <span id="bottleneck-warning"></span>
+  </div>
+
+  <div class="games-container" id="games-container"></div>
+</section> 
+
+
+    <!-- Games Performance Section -->
+    <section class="games-section">
+        <h2>Gaming Performance</h2>
+        <div class="games-container" id="games-container">
+            
+            <div class="stat">
+  <span class="stat-label">Value Score:</span>
+  <span class="stat-value" id="value-score">0</span>
+</div>
+
+<div class="stat">
+  <span id="bottleneck-warning"></span>
+</div>
+
+            <!-- Games will be dynamically generated -->
+        </div>
+    </section>
+
+    <footer>
+        <p>⚠️ This is an educational simulator for learning purposes. Performance estimates are approximate.</p>
+    </footer>
+
+    <h2>Auto Build</h2>
+
+<input type="number" id="budget-input" placeholder="Enter your budget ($)" />
+
+<button id="auto-build-btn">Generate Build</button>
+
+<p id="auto-build-info"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>

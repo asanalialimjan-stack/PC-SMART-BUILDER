@@ -1,0 +1,920 @@
+/* ============================================
+   PC BUILDER SIMULATOR - DARK THEME CSS
+   ============================================ */
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+
+header {
+    background: rgba(10, 10, 30, 0.9);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid #00d4ff;
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+    color: #00d4ff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+header p {
+    color: #a0a0b0;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   CONTAINER & LAYOUT
+   ============================================ */
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    max-width: 1500px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ============================================
+   PC CASE SECTION
+   ============================================ */
+
+.pc-case-section {
+    background: rgba(15, 15, 40, 0.8);
+    padding: 2.5rem;
+    border-radius: 15px;
+    border: 2px solid #00d4ff;
+    box-shadow: 
+        0 8px 32px rgba(0, 212, 255, 0.15),
+        inset 0 0 20px rgba(0, 212, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.pc-case-section h2 {
+    margin-bottom: 2rem;
+    color: #00d4ff;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* ============================================
+   PC CASE VISUALIZATION
+   ============================================ */
+
+.pc-case {
+    background: linear-gradient(135deg, #1a1a3a 0%, #0a0a20 100%);
+    border: 2px solid #00d4ff;
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.pc-case::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 212, 255, 0.03) 0px,
+            rgba(0, 212, 255, 0.03) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+    pointer-events: none;
+    border-radius: 12px;
+}
+
+/* Component Slot Styling */
+.component-slot {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.12) 0%, rgba(0, 212, 255, 0.05) 100%);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+    position: relative;
+    z-index: 1;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.component-slot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(0, 212, 255, 0.1) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.component-slot:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 212, 255, 0.12) 100%);
+    box-shadow: 
+        0 0 30px rgba(0, 212, 255, 0.5),
+        inset 0 0 15px rgba(0, 212, 255, 0.1);
+    transform: translateY(-4px);
+    border-color: #00e5ff;
+}
+
+.component-slot:hover::before {
+    opacity: 1;
+}
+
+/* Slot Label */
+.slot-label {
+    font-size: 0.85rem;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+/* Slot Content */
+.slot-content {
+    font-size: 1.2rem;
+    color: #e8e8e8;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    word-wrap: break-word;
+    max-width: 100%;
+    transition: color 0.3s ease;
+}
+
+.component-slot:hover .slot-content {
+    color: #00d4ff;
+}
+
+/* Slot Price */
+.slot-price {
+    font-size: 1rem;
+    color: #4ade80;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* CPU and GPU full width */
+.cpu-slot {
+    grid-column: 1 / -1;
+}
+
+.gpu-slot {
+    grid-column: 1 / -1;
+}
+
+/* ============================================
+   BUILD STATS
+   ============================================ */
+
+.build-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(0, 212, 255, 0.03) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    box-shadow: inset 0 0 15px rgba(0, 212, 255, 0.05);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.stat-label {
+    color: #a0a0b0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    color: #00d4ff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* ============================================
+   SELECTION SECTION
+   ============================================ */
+
+.selection-section {
+    background: rgba(15, 15, 40, 0.8);
+    padding: 2.5rem;
+    border-radius: 15px;
+    border: 2px solid #00d4ff;
+    box-shadow: 
+        0 8px 32px rgba(0, 212, 255, 0.15),
+        inset 0 0 20px rgba(0, 212, 255, 0.05);
+    backdrop-filter: blur(10px);
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.selection-section h2 {
+    margin-bottom: 2rem;
+    color: #00d4ff;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* ============================================
+   COMPONENT GROUP & DROPDOWNS
+   ============================================ */
+
+.component-group {
+    margin-bottom: 2rem;
+}
+
+.component-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #00d4ff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.component-group select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, rgba(10, 10, 30, 0.9) 0%, rgba(20, 20, 50, 0.8) 100%);
+    color: #e0e0e0;
+    border: 2px solid #00d4ff;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.5),
+        inset 0 0 10px rgba(0, 212, 255, 0.05);
+}
+
+.component-group select:hover {
+    background: linear-gradient(135deg, rgba(10, 10, 30, 0.95) 0%, rgba(20, 20, 50, 0.9) 100%);
+    border-color: #00e5ff;
+    box-shadow: 
+        0 6px 20px rgba(0, 212, 255, 0.3),
+        inset 0 0 10px rgba(0, 212, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.component-group select:focus {
+    outline: none;
+    background: linear-gradient(135deg, rgba(10, 10, 30, 0.95) 0%, rgba(20, 20, 50, 0.95) 100%);
+    border-color: #00e5ff;
+    box-shadow: 
+        0 8px 25px rgba(0, 212, 255, 0.4),
+        inset 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.component-group select option {
+    background: #0a0a20;
+    color: #e0e0e0;
+    padding: 0.8rem 1rem;
+    border: none;
+}
+
+.component-group select option:hover {
+    background: #1a2a4a;
+    color: #00d4ff;
+}
+
+/* ============================================
+   GAMES PERFORMANCE SECTION
+   ============================================ */
+
+.games-section {
+    max-width: 1500px;
+    margin: 4rem auto;
+    padding: 3rem 2.5rem;
+    background: rgba(15, 15, 40, 0.8);
+    border-radius: 15px;
+    border: 2px solid #00d4ff;
+    box-shadow: 
+        0 8px 32px rgba(0, 212, 255, 0.15),
+        inset 0 0 20px rgba(0, 212, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.games-section h2 {
+    margin-bottom: 3rem;
+    color: #00d4ff;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* Games Container */
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Game Card */
+.game-card {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.12) 0%, rgba(0, 212, 255, 0.05) 100%);
+    border: 2px solid #00d4ff;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.game-card:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.18) 0%, rgba(0, 212, 255, 0.1) 100%);
+    box-shadow: 
+        0 0 40px rgba(0, 212, 255, 0.4),
+        inset 0 0 20px rgba(0, 212, 255, 0.1);
+    transform: translateY(-8px);
+    border-color: #00e5ff;
+}
+
+.game-card:hover::before {
+    left: 100%;
+}
+
+/* Game Name */
+.game-name {
+    font-size: 1.5rem;
+    color: #00d4ff;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* FPS Label */
+.game-fps-label {
+    color: #a0a0b0;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+/* FPS Value */
+.game-fps {
+    font-size: 3rem;
+    color: #4ade80;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+/* FPS Progress Bar */
+.fps-bar {
+    background: rgba(10, 10, 30, 0.6);
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 1.5rem;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.fps-fill {
+    background: linear-gradient(90deg, #4ade80 0%, #60a5fa 50%, #a855f7 100%);
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.6);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+    background: rgba(10, 10, 30, 0.95);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 2px solid #00d4ff;
+    margin-top: 4rem;
+    color: #a0a0b0;
+    box-shadow: 0 -8px 32px rgba(0, 212, 255, 0.15);
+}
+
+footer p {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .selection-section {
+        position: static;
+        top: 0;
+    }
+
+    .pc-case {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .pc-case {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    .cpu-slot,
+    .gpu-slot {
+        grid-column: 1;
+    }
+
+    .pc-case-section h2,
+    .selection-section h2,
+    .games-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .build-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .games-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .component-group select {
+        padding: 0.8rem 1rem;
+    }
+
+    .game-fps {
+        font-size: 2.5rem;
+    }
+
+    .pc-case-section,
+    .selection-section,
+    .games-section {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1.5rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    .container {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
+        gap: 1.5rem;
+    }
+
+    .pc-case-section,
+    .selection-section,
+    .games-section {
+        padding: 1.2rem;
+        border-radius: 10px;
+    }
+
+    .component-slot {
+        padding: 1rem;
+        min-height: 100px;
+    }
+
+    .slot-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .slot-content {
+        font-size: 0.95rem;
+    }
+
+    .game-name {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .game-fps {
+        font-size: 2rem;
+    }
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(10, 10, 30, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00d4ff, #00a8cc);
+    border-radius: 5px;
+    border: 2px solid rgba(10, 10, 30, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00e5ff, #00b8dd);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+.search-input, .sort-select{
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #121212;
+  color: #fff;
+  outline: none;
+}
+.search-input::placeholder{ color: #888; }
+
+
+
+
+#smart-recommendations {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.smart-good {
+  color: lime;
+}
+
+.smart-warning {
+  color: orange;
+}
+
+.smart-info {
+  color: deepskyblue;
+}
+
+
+.compare-section {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #00f0ff44;
+  border-radius: 10px;
+}
+
+.compare-section button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  background: #00e5ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#compare-result {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+
+
+/* =========================
+   UI POLISH (SAFE CSS ONLY)
+   ========================= */
+
+:root{
+  --bg0:#070a14;
+  --bg1:#0a1030;
+  --card: rgba(18, 28, 70, 0.65);
+  --card2: rgba(10, 16, 48, 0.55);
+  --line: rgba(0, 255, 255, 0.22);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.68);
+  --accent: #00e5ff;
+  --accent2: #00ffa8;
+  --warn: #ffb020;
+  --bad: #ff4d4d;
+}
+
+body{
+  background: radial-gradient(1200px 600px at 50% 0%, #11206b 0%, var(--bg0) 55%, #04050c 100%);
+  color: var(--text);
+}
+
+/* Layout spacing */
+.container{
+  gap: 22px;
+}
+
+/* Section headers */
+h1, h2{
+  letter-spacing: 0.5px;
+}
+header h1{
+  text-shadow: 0 0 18px rgba(0,229,255,0.25);
+}
+header p{
+  color: var(--muted);
+}
+
+/* Cards look */
+.pc-case-section, .selection-section{
+  background: linear-gradient(180deg, rgba(12,18,48,0.65), rgba(6,8,18,0.65));
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* PC case component tiles */
+.component-slot{
+  background: linear-gradient(180deg, rgba(10,16,48,0.55), rgba(18,28,70,0.55));
+  border: 1px solid rgba(0,229,255,0.18);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+  transition: transform .12s ease, border-color .12s ease;
+}
+.component-slot:hover{
+  transform: translateY(-2px);
+  border-color: rgba(0,229,255,0.35);
+}
+.slot-label{
+  color: rgba(0,229,255,0.9);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.slot-content{
+  font-size: 20px;
+  font-weight: 700;
+}
+.slot-price{
+  color: var(--accent2);
+  font-weight: 800;
+}
+
+/* Build stats */
+.build-stats{
+  background: linear-gradient(180deg, rgba(18,28,70,0.30), rgba(10,16,48,0.25));
+  border: 1px solid rgba(0,229,255,0.18);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.stat-label{
+  color: var(--muted);
+}
+.stat-value{
+  color: var(--accent);
+  font-weight: 800;
+  text-shadow: 0 0 16px rgba(0,229,255,0.18);
+}
+
+/* Inputs (search + selects) */
+.component-group{
+  margin-bottom: 14px;
+}
+.component-group label{
+  color: rgba(0,229,255,0.9);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+input[type="text"], input[type="number"], select{
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(0,229,255,0.28);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 12px;
+  outline: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+input[type="text"]::placeholder, input[type="number"]::placeholder{
+  color: rgba(255,255,255,0.45);
+}
+input[type="text"]:focus, input[type="number"]:focus, select:focus{
+  border-color: rgba(0,229,255,0.55);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.12);
+}
+
+/* mini-info boxes */
+.mini-info{
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(0,229,255,0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--muted);
+}
+
+/* Insights panel */
+.insights-panel{
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(0,229,255,0.22);
+  background: linear-gradient(180deg, rgba(16,22,60,0.50), rgba(0,0,0,0.18));
+}
+
+/* Build purpose big title */
+#build-purpose{
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(0,229,255,0.25);
+  margin: 6px 0 6px;
+}
+#purpose-hint{
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+/* Buttons */
+button{
+  background: linear-gradient(180deg, rgba(0,229,255,0.95), rgba(0,155,255,0.9));
+  border: none;
+  color: #001018;
+  font-weight: 900;
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 14px 35px rgba(0,229,255,0.18);
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+button:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+button:active{ transform: translateY(0px); }
+
+/* Compare Builds block */
+.compare-box{
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(0,229,255,0.22);
+  background: rgba(0,0,0,0.22);
+}
+
+/* Games cards nicer */
+.game-card{
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(0,229,255,0.18);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.22);
+}
+.game-name{
+  font-weight: 800;
+}
+.game-fps{
+  font-weight: 900;
+}
+
+/* Responsive */
+@media (max-width: 920px){
+  .container{ flex-direction: column; }
+}
